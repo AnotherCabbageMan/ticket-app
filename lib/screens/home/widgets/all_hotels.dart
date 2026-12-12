@@ -24,7 +24,7 @@ class AllHotels extends StatelessWidget {
               crossAxisCount: 2,
               crossAxisSpacing: 16.0,
               mainAxisSpacing: 16.0,
-              childAspectRatio: 0.9,
+              childAspectRatio: 0.85,
             ),
             itemCount: hotelList.length,
             itemBuilder: (context, index) {
@@ -82,25 +82,31 @@ class HotelGridView extends StatelessWidget {
             const SizedBox(height: 10),
             Row(
               children: [
-                Padding(
-                  padding: const EdgeInsets.only(left: 15),
-                  child: Text(
-                    hotel['place'],
-                    style: AppStyles.headLineStyle3.copyWith(color: AppStyles.kakiColor),
-                  ), // Text
+                Flexible(
+                  child: Padding(
+                    padding: const EdgeInsets.only(left: 8),
+                    child: Text(
+                      hotel['place'],
+                      overflow: TextOverflow.ellipsis,
+                      style: AppStyles.headLineStyle3.copyWith(color: AppStyles.kakiColor),
+                    ), // Text
+                  ),
                 ), // Padding
-                Padding(
-                  padding: const EdgeInsets.only(left: 15),
-                  child: Text(
-                    hotel['destination'],
-                    style: AppStyles.headLineStyle3.copyWith(color: AppStyles.kakiColor),
-                  ), // Text
+                Flexible(
+                  child: Padding(
+                    padding: const EdgeInsets.only(left: 8),
+                    child: Text(
+                      hotel['destination'],
+                      overflow: TextOverflow.ellipsis,
+                      style: AppStyles.headLineStyle3.copyWith(color: AppStyles.kakiColor),
+                    ), // Text
+                  ),
                 ),
               ],
             ),
             const SizedBox(height: 5),
             Padding(
-              padding: const EdgeInsets.only(left: 15),
+              padding: const EdgeInsets.only(left: 8),
               child: Text(
                 "\$${hotel['price']}/night",
                 style: AppStyles.headLineStyle4.copyWith(color: AppStyles.kakiColor),

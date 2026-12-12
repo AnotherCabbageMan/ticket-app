@@ -21,12 +21,12 @@ class _TicketScreenState extends State<TicketScreen> {
   late int ticketIndex=0;
 
   @override
-  void didChangeDependencies(){
-
-    if (ModalRoute.of(context)!.settings.arguments as Map != null){
+  void didChangeDependencies() {
+    if (ModalRoute.of(context)!.settings.arguments != null) {
       var args = ModalRoute.of(context)!.settings.arguments as Map;
-      ticketIndex=args["index"];
-    } super.didChangeDependencies();
+      ticketIndex = args["index"];
+    }
+    super.didChangeDependencies();
   }
 
   @override
@@ -156,6 +156,7 @@ class _TicketScreenState extends State<TicketScreen> {
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(15),
                     child: BarcodeWidget(
+                      height: 70,
                       barcode: Barcode.code128(),
                       data: 'https:www.dbestech.com,',
                       drawText: false,
@@ -168,7 +169,7 @@ class _TicketScreenState extends State<TicketScreen> {
               SizedBox(height: 20),
               Container(
                 padding: const EdgeInsets.only(left: 16),
-                child: TicketView(ticket: ticketList[ticketIndex], isColor: true),
+                child: TicketView(ticket: ticketList[ticketIndex]),
               ),
             ],
           ),
